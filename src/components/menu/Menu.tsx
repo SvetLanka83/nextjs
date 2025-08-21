@@ -10,6 +10,12 @@ export const Menu = () => {
             <li>
                 <Link href="/users">Users</Link>
             </li>
+            <li>
+                <Link href="/posts">Posts</Link>
+            </li>
+            <li>
+                <Link href="/comments">Comments</Link>
+            </li>
         </ul>
             <hr/>
         </>

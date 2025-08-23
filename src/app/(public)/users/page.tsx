@@ -1,11 +1,11 @@
-import {UsersComponent} from "@/components/users/UsersComponent";
+import {CarsComponent} from "@/components/cars/CarsComponent";
 
-const UsersPage = () => {
+const CarsPage = () => {
     return (
          <div>
-            <UsersComponent/>
+            <CarsComponent/>
          </div>
      );
 
 };
-export default UsersPage;
+export default CarsPage;

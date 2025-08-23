@@ -2,11 +2,11 @@ import React from "react";
 import type {Metadata} from "next";
 
 export const metadata: Metadata = {
-    title: "UsersLayout metadata",
+    title: "CarsLayout metadata",
 
 };
 type Props =  {children: React.ReactNode;}
-const UsersLayout= ({children}:Props) => {
+const CarsLayout= ({children}:Props) => {
     return (
         <>
             {children}
@@ -14,4 +14,4 @@ const UsersLayout= ({children}:Props) => {
     );
 
 };
-export default UsersLayout;
+export default CarsLayout;

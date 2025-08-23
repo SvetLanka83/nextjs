@@ -1,7 +1,7 @@
 import {FC} from "react";
 import {Metadata} from "next";
 import {SearchParams} from "next/dist/server/request/search-params";
-import {IUser} from "@/models/IUser";
+import {ICar} from "@/models/ICar";
 type Props = {
     params:Promise<{id:string}>;
     searchParams:Promise<SearchParams>;
@@ -18,7 +18,7 @@ const UserPage: FC<Props> = async ({ searchParams}) => {
     const {data} = await searchParams;
     let obj = null;
     if (typeof data === "string") {
-       obj  = JSON.parse(data) as IUser;
+       obj  = JSON.parse(data) as ICar;
 
     }
 

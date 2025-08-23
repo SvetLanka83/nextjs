@@ -1,4 +1,4 @@
-export interface IUser {
+export interface ICar {
     id: number;
     name: string;
     email: string;

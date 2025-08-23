@@ -5,12 +5,10 @@ export const CarsComponent = async () => {
     const cars = await getAllCars();
 
     return (
-        <div>
-            {
-                cars.map((car) => <div key={car.id}>
-                    <Link href={{pathname:'/cars/' + car.id.toString(),query:{data:JSON.stringify(car)}}}>{car.id}{car.name}</Link>
-                </div>)
-            };
-        </div>
+        <>{cars.map((car) => (
+            <div key={car.id}>
+                {car.id} - {car.brand}
+            </div>
+        ))}</>
     );
 };

@@ -1,7 +1,6 @@
 export interface ICar {
     id: number;
-    name: string;
-    email: string;
-    username: string;
-
+    brand:string;
+    price:number;
+    year:number;
 }

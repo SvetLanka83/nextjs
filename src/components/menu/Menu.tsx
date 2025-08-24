@@ -10,6 +10,9 @@ export const Menu = () => {
                 <li>
                     <Link href="/cars">Cars</Link>
                 </li>
+                <li>
+                    <Link href='/cars/create'>CreateCar</Link>
+                </li>
 
             </ul>
             <hr/>

@@ -1,5 +1,5 @@
 import {getAllCars} from "@/services/api.service";
-import Link from "next/link";
+
 
 export const CarsComponent = async () => {
     const cars = await getAllCars();

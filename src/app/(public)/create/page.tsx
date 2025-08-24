@@ -2,58 +2,34 @@
 
 import { useForm } from "react-hook-form";
 import type { ICar } from "@/models/ICar";
-import { carsApi } from "@/services/cars.api";
+import { addCar } from "@/services/api.service";
 import { useRouter } from "next/navigation";
 
 export default function CreateCarPage() {
     const router = useRouter();
-    const {
-        register,
-        handleSubmit,
-        formState: { errors, isSubmitting },
-        reset,
-    } = useForm<ICar>({ mode: "all" });
+    const { register, handleSubmit, formState:{errors,isSubmitting}, reset } =
+        useForm<ICar>({ mode: "all" });
 
-    async function onSubmit(values: ICar) {
-        await carsApi.create({
-            brand: values.brand.trim(),
-            price: Number(values.price),
-            year: Number(values.year),
-        });
+    const onSubmit = async (v: ICar) => {
+        await addCar({ brand: v.brand.trim(), price: Number(v.price), year: Number(v.year) });
         reset();
-        router.push("/cars");     // вернёмся к списку
-        // Если список кэшировался, добавь на странице списка force-dynamic (см. выше)
-    }
+        router.push("/cars");
+    };
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <div>
-                <input
-                    type="text"
-                    placeholder="brand"
-                    {...register("brand", { required: "Brand required", minLength: { value: 2, message: "Min 2 chars" } })}
-                />
+                <input {...register("brand", { required: "Brand required" })} placeholder="brand" />
                 <div>{errors.brand?.message}</div>
             </div>
-
             <div>
-                <input
-                    type="number"
-                    placeholder="price"
-                    {...register("price", { valueAsNumber: true, required: "Price required", min: { value: 0, message: ">= 0" } })}
-                />
+                <input type="number" {...register("price", { valueAsNumber: true, required: "Price required" })} placeholder="price" />
                 <div>{errors.price?.message}</div>
             </div>
-
             <div>
-                <input
-                    type="number"
-                    placeholder="year"
-                    {...register("year", { valueAsNumber: true, required: "Year required", min: { value: 1900, message: ">= 1900" } })}
-                />
+                <input type="number" {...register("year", { valueAsNumber: true, required: "Year required" })} placeholder="year" />
                 <div>{errors.year?.message}</div>
             </div>
-
             <button disabled={isSubmitting}>save car</button>
         </form>
     );
